@@ -1,0 +1,8 @@
+httpx
+trafilatura
+lxml
+beautifulsoup4
+python-dateutil
+charset-normalizer
+tqdm
+PyYAML

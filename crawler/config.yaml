@@ -1,0 +1,6 @@
+user_agent: "TabiroBot/0.1 (+https://tabiro.example; contact: yota@example.com)"
+timeout_sec: 20
+sleep_sec: 2
+max_retries: 3
+respect_robots: true
+accept_languages: "ja, en;q=0.7"

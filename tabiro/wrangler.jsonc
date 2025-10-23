@@ -1,0 +1,58 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "my-next-app",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2025-03-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".open-next/assets"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"env": {
+		"production": {
+			"routes": [
+				{
+					"pattern": "example.com",
+					"custom_domain": false
+				}
+			],
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "tabiro_1",
+					"database_id": "6f0e4d5d-d4b7-4fdd-a97a-2337ae4bede7"
+				}
+			],
+			"preview_urls": false
+		},
+		"staging": {
+			"routes": [
+				{
+					"pattern": "staging.example.com",
+					"custom_domain": true
+				}
+			],
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "tabiro_1_dev",
+					"database_id": "e0838f97-752c-4edb-97b6-f1dc9e2f9ecd"
+				}
+			],
+			"preview_urls": true
+		}
+	},
+	"placement": {
+		"mode": "smart"
+	},
+}

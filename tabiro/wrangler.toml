@@ -1,0 +1,11 @@
+[env.staging]
+    [[env.staging.d1_databases]]
+    binding = "DB"
+    database_name = "tabiro_1_dev"
+    database_id = "e0838f97-752c-4edb-97b6-f1dc9e2f9ecd"
+
+[env.production]
+    [[env.production.d1_databases]]
+    binding = "DB"
+    database_name = "tabiro_1"
+    database_id = "6f0e4d5d-d4b7-4fdd-a97a-2337ae4bede7"

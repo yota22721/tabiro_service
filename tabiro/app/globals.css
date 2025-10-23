@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+
+/* フォント（next/fontで読み込み済み）。全体の丸みと読みやすさ */
+:root { --rounded-jp: var(--font-rounded-jp); }
+body { font-family: var(--rounded-jp, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif); }
+
+/* レイアウト用のユーティリティ */
+.container { @apply mx-auto max-w-6xl px-4; }
+
+/* ヘッダー */
+.site-header { @apply sticky top-0 z-20 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/90 border-b border-stone-200; }
+.brand { @apply text-xl sm:text-2xl font-bold tracking-wide; }
+.main-nav { @apply hidden md:flex items-center gap-3 text-sm; }
+.nav-link { @apply px-3 py-1.5 rounded-full hover:bg-stone-100; }
+
+/* サブヘッダー */
+.subheader { @apply border-b border-stone-200 bg-white py-3; }
+.input { @apply md:col-span-2 w-full rounded-2xl border border-stone-300 bg-white px-4 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-stone-400; }
+.select { @apply rounded-2xl border border-stone-300 bg-white px-3 py-2 text-sm; }
+
+/* 見出し・カード・ボタン */
+.h-heading { @apply font-bold leading-snug; font-size: 1.25rem; line-height: 1.5; }
+@media (min-width: 640px) { .h-heading { font-size: 1.5rem; } }
+.card { @apply rounded-2xl border border-stone-200 bg-white shadow-sm; }
+.btn { @apply rounded-full border border-stone-300 bg-white px-4 py-1.5 text-sm hover:bg-stone-100; }
+.tag { @apply rounded-full border border-stone-300 bg-white px-3 py-1 hover:bg-stone-50; }
+.link { @apply hover:underline; }
+.meta-excerpt { @apply text-xs text-stone-600 leading-relaxed line-clamp-3; }
+.meta-row { @apply mt-2 text-[11px] text-stone-500 flex items-center gap-2 flex-wrap; }
+.meta-small { @apply mt-3 text-xs text-stone-500; }
+
+/* カルーセル用 */
+.ctrl { @apply absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-stone-300 bg-white/90 px-2 py-1 text-sm hover:bg-stone-100; }
+.ctrl.right { @apply left-auto right-2; }
+.dots { @apply absolute bottom-2 left-0 right-0 flex justify-center gap-2; }
+.dot { @apply h-2.5 w-2.5 rounded-full border border-stone-400 bg-white/90 hover:bg-stone-200; }
+.dot.active { @apply bg-stone-800 border-stone-800; }
+
+/* フッター */
+.site-footer { @apply border-t border-stone-200 bg-white; }
